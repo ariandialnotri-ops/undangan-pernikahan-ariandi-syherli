@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Wedding of Rian &amp; Syherli">
 <meta property="og:description" content="Sabtu, 12 Desember 2026 · Bung Hatta Convention Hall, Padang. Dengan hormat kami mengundang Bapak/Ibu/Saudara/i.">
-<meta property="og:image" content="https://undangan-rian-syherli.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://rian-syherli.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/cover.webp">
@@ -495,6 +495,8 @@ $('#closePhoto').alt = `${G.nick} & ${B.nick}`;
 $('#foot').textContent = `${G.nick} & ${B.nick} · ${p2(D0.d)}.${p2(D0.m+1)}.${D0.y}`;
 document.title = `${G.nick} & ${B.nick} — ${p2(D0.d)}.${p2(D0.m+1)}.${D0.y}`;
 (()=>{ let n=''; try{ n = new URLSearchParams(location.search).get('to') || ''; }catch(e){}
+  // link pendek: rian-syherli.vercel.app/Nama-Tamu
+  if(!n){ try{ const p = location.pathname.replace(/^\/+|\/+$/g,''); if (p && !/\.html?$/i.test(p) && p !== 'kirim') n = decodeURIComponent(p).replace(/[-+_]/g,' '); }catch(e){} }
   if(!n){ try{ n = decodeURIComponent(location.hash.slice(1)).replace(/[-_+]/g,' '); }catch(e){} }
   n = n.trim(); if (!n || document.getElementById(n)) return;
   $('#guestName').textContent = n; $('#fName').value = n; $('#wName').value = n; })();

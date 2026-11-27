@@ -165,8 +165,8 @@ const rpc = (fn, body) => fetch(`${API.url}/rpc/${fn}`, { method:'POST', headers
   .then(async r => { if (!r.ok){ const t = await r.text(); throw new Error(/kunci salah/.test(t) ? 'key' : 'net'); } return r.status===204 ? null : r.json(); });
 let adminKey = localStorage.getItem('wedding_admin_key') || '', rsvp = [], wishes = [];
 let cfg = {}; try{ cfg = JSON.parse(localStorage.getItem(CFG)||'{}'); }catch(e){}
-const defBase = location.origin + location.pathname.replace(/kirim(\.html)?$/,'');
-$('#base').value = cfg.base || defBase;
+const defBase = 'https://rian-syherli.vercel.app/';   // alamat pendek undangan
+$('#base').value = (cfg.base && !/undangan-rian-syherli/.test(cfg.base)) ? cfg.base : defBase;
 $('#tpl').value = cfg.tpl || DEFAULT_TPL;
 const saveCfg = () => { cfg = { base: $('#base').value.trim(), tpl: $('#tpl').value }; localStorage.setItem(CFG, JSON.stringify(cfg)); };
 ['#base','#tpl'].forEach(s=>$(s).addEventListener('input', ()=>{ saveCfg(); render(); }));
@@ -178,7 +178,8 @@ const save = () => { localStorage.setItem(KEY, JSON.stringify(guests)); if (!adm
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2000); }
 
 const phone = p => { let d = String(p||'').replace(/\D/g,''); if (d.startsWith('0')) d = '62'+d.slice(1); else if (d.startsWith('8')) d = '62'+d; return d; };
-const linkFor = g => { const b = ($('#base').value.trim() || defBase); return b + (b.includes('?') ? '&' : '?') + 'to=' + encodeURIComponent(g.name).replace(/%20/g,'+'); };
+const slug = n => encodeURIComponent(n.trim().replace(/\s+/g,'-')).replace(/%2E/gi,'.');
+const linkFor = g => { let b = ($('#base').value.trim() || defBase); if (!b.endsWith('/')) b += '/'; return b + slug(g.name); };
 const msgFor = g => ($('#tpl').value || DEFAULT_TPL).replaceAll('{nama}', g.name).replaceAll('{link}', linkFor(g));
 const waFor = g => `https://wa.me/${g.phone ? phone(g.phone) : ''}?text=${encodeURIComponent(msgFor(g))}`;
 
